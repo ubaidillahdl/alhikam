@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --color-hikam-primary: #1e2088;
+    --color-hikam-secondary: #06a77d;
+    --color-hikam-gold: #d5c67a;
+    --color-hikam-added: #f1a208;
+
+    --color-hikam-bg: #eeeef6;
+    --color-hikam-surface: #eef2ff;
+    --color-hikam-surface-alt: #f1f5f9;
+    --color-hikam-ink: #0f172a;
+    --color-hikam-muted: #475569;
+    --color-hikam-line: #e2e8f0;
+}
