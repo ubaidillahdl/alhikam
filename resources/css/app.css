@@ -10,6 +10,7 @@
         "Noto Color Emoji";
 
     --color-hikam-primary: #1e2088;
+    --color-hikam-primary2: #25278c;
     --color-hikam-secondary: #06a77d;
     --color-hikam-gold: #d5c67a;
     --color-hikam-added: #f1a208;
@@ -20,4 +21,10 @@
     --color-hikam-ink: #0f172a;
     --color-hikam-muted: #475569;
     --color-hikam-line: #e2e8f0;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
 }

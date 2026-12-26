@@ -13,21 +13,14 @@ return new class extends Migration
     {
         Schema::create('faqs', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('faq_category_id')
-                ->constrained('faq_categories')
-                ->cascadeOnDelete();
             $table->string('question', 500);
             $table->string('slug', 520)->nullable()->unique();
             $table->longText('answer');
             $table->boolean('is_published')->default(false);
             $table->unsignedInteger('sort_order')->default(0);
-
             $table->timestamps();
-
             $table->softDeletes();
-
-            $table->index(['faq_category_id', 'is_published', 'sort_order']);
+            $table->index(['is_published', 'sort_order']);
         });
     }
 
