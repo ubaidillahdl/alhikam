@@ -90,6 +90,7 @@ class FaqSeeder extends Seeder
                     'answer' => $item['a'],
                     'is_published' => true,
                     'sort_order' => $faqOrder++,
+                    'views_count' => random_int(0, 250),
                 ]
             );
         }

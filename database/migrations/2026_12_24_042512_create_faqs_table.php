@@ -18,6 +18,7 @@ return new class extends Migration
             $table->longText('answer');
             $table->boolean('is_published')->default(false);
             $table->unsignedInteger('sort_order')->default(0);
+            $table->unsignedInteger('views_count')->default(0);
             $table->timestamps();
             $table->softDeletes();
             $table->index(['is_published', 'sort_order']);

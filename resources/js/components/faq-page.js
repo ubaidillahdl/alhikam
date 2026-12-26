@@ -10,6 +10,7 @@ export default function faqPage({
         selectedFaq: null,
         highlightedFaqId: null,
         highlightTimer: null,
+        viewedIds: new Set(),
         initialLimit,
         stepSize,
         visibleCount: initialLimit,
@@ -137,6 +138,7 @@ export default function faqPage({
             this.query = "";
             this.openDropdown = false;
             this.activeIndex = -1;
+            this.trackView(item.id);
 
             if (this.isFaqVisible(item.id)) {
                 this.jumpToFaq(item.id);
@@ -169,6 +171,24 @@ export default function faqPage({
             if (!len) return;
             this.openDropdown = true;
             this.activeIndex = (this.activeIndex + delta + len) % len;
+        },
+
+        trackView(faqId) {
+            const id = Number(faqId);
+            const csrf = document.querySelector(
+                'meta[name="csrf-token"]',
+            )?.content;
+
+            if (!id || !csrf || this.viewedIds.has(id)) return;
+            this.viewedIds.add(id);
+
+            fetch(`/faq/${id}/view`, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": csrf,
+                    Accept: "application/json",
+                },
+            }).catch(() => {});
         },
     };
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Faq;
 use Illuminate\View\View;
+use Illuminate\Http\Response;
 
 class FaqController extends Controller
 {
@@ -11,8 +12,8 @@ class FaqController extends Controller
     {
         $faqItems = Faq::query()
             ->where('is_published', true)
-            ->orderBy('sort_order')
-            ->orderBy('id')
+            ->orderByDesc('views_count')
+            ->latest()
             ->get(['id', 'question', 'answer'])
             ->map(fn(Faq $faq) => [
                 'id' => $faq->id,
@@ -24,5 +25,14 @@ class FaqController extends Controller
         return view('faq.index', [
             'faqItems' => $faqItems,
         ]);
+    }
+
+    public function trackView(Faq $faq): Response
+    {
+        abort_unless($faq->is_published, 404);
+
+        $faq->increment('views_count');
+
+        return response()->noContent(); // HTTP 204
     }
 }
