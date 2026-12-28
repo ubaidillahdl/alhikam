@@ -70,7 +70,7 @@
           <div x-cloak x-show="listPool.length > initialLimit && visibleCount >= initialLimit * 2"
               class="pointer-events-none sticky bottom-6 z-30 flex justify-end pr-3">
               <button type="button" @click="scrollToSearch()" aria-label="Kembali ke pencarian"
-                  class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border-none bg-hikam-primary2 px-3 py-3 text-sm font-medium text-white shadow-lg shadow-hikam-primary/15 backdrop-blur-sm transition-colors hover:bg-hikam-muted">
+                  class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border-none bg-hikam-primary px-3 py-3 text-sm font-medium text-white shadow-lg shadow-hikam-primary/15 backdrop-blur-sm transition-colors hover:bg-hikam-muted">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                       stroke-width="4" stroke="currentColor" class="size-4">
                       <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />

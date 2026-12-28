@@ -9,7 +9,7 @@
                  @keydown.arrow-up.prevent="move(-1)"
                  @keydown.enter.prevent="if (openDropdown && activeIndex >= 0 && filteredItems[activeIndex]) selectItem(filteredItems[activeIndex])"
                  @keydown.escape="openDropdown = false" autofocus autocomplete="off"
-                 class="w-full scroll-mt-24 rounded-lg border-gray-300 bg-white py-2 ps-3 pe-16 shadow-sm shadow-hikam-primary/20 focus:border-hikam-primary focus:ring-1 focus:ring-hikam-primary focus:outline-none"
+                 class="w-full scroll-mt-24 rounded-lg border border-hikam-muted/10 bg-white py-2 ps-3 pe-16 shadow-sm shadow-hikam-primary/20 focus:border-hikam-primary focus:ring-1 focus:ring-hikam-primary focus:outline-none"
                  placeholder="Cari informasi seputar pesantren..." />
 
              <div x-cloak x-show="query.length > 0" class="absolute inset-y-0 inset-e-2 flex items-center gap-1">

@@ -12,7 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="px-2 mx-auto max-w-5xl py-8 sm:py-10 md:py-12 bg-hikam-bg">
+<body class="bg-hikam-bg bg-hikam-glow text-hikam-ink antialiased">
     {{ $slot }}
 </body>
 

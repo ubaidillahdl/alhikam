@@ -10,16 +10,16 @@
         "Noto Color Emoji";
 
     --color-hikam-primary: #1e2088;
-    --color-hikam-primary2: #25278c;
     --color-hikam-secondary: #06a77d;
+    --color-hikam-ink: #0f172a;
+    --color-hikam-muted: #475569;
+
     --color-hikam-gold: #d5c67a;
     --color-hikam-added: #f1a208;
 
     --color-hikam-bg: #eeeef6;
     --color-hikam-surface: #eef2ff;
     --color-hikam-surface-alt: #f1f5f9;
-    --color-hikam-ink: #0f172a;
-    --color-hikam-muted: #475569;
     --color-hikam-line: #e2e8f0;
 }
 
@@ -27,4 +27,19 @@
     [x-cloak] {
         display: none !important;
     }
+}
+
+.bg-hikam-glow {
+    background-image:
+        radial-gradient(
+            at 0% 0%,
+            color-mix(in srgb, var(--color-hikam-secondary) 8%, transparent) 0px,
+            transparent 50%
+        ),
+        radial-gradient(
+            at 100% 100%,
+            color-mix(in srgb, var(--color-hikam-primary) 8%, transparent) 0px,
+            transparent 50%
+        );
+    background-attachment: fixed;
 }
