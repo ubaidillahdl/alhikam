@@ -2,8 +2,11 @@
     <main class="px-2 grid min-h-dvh place-items-center">
         <div class="w-full max-w-sm">
             {{-- Header --}}
-            <div class="text-center ">
-                <h1 class="mt-5 text-2xl font-bold tracking-tight">
+            <div class="flex flex-col items-center text-center">
+                <img src="{{ asset('images/alhikam.png') }}" alt="Logo Pondok Pesantren Al-Hikam"
+                    class="h-16 w-auto object-contain drop-shadow-md">
+
+                <h1 class="mt-2 text-2xl font-bold tracking-tight">
                     Masuk PPDB
                 </h1>
                 <p class="mt-1.5 text-sm text-hikam-muted">Gunakan akun PPDB yang diberikan panitia.</p>
@@ -57,7 +60,7 @@
             {{-- Footer --}}
             <a target="_blank" rel="noopener noreferrer" href="https://alhikam.com"
                 class="block mt-4 text-center text-sm text-hikam-muted">
-                © {{ date('Y') }} Pondok Pesantren Al-Hikam
+                © {{ date('Y') }} Pondok Pesantren Al Hikam
             </a>
         </div>
     </main>
