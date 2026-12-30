@@ -1,4 +1,4 @@
-<x-layouts.app title="PPDB">
+<x-layouts.app title="Masuk PPDB">
     <main class="px-2 grid min-h-dvh place-items-center">
         <div class="w-full max-w-sm">
             {{-- Header --}}

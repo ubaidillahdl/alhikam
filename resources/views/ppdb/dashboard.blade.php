@@ -1,11 +1,13 @@
-<x-layouts.app title="Dashboard">
-    <x-layouts.app title="Dashboard">
-        <form action="{{ route('ppdb.logout') }}" method="POST">
-            @csrf
-            <button type="submit"
-                class="rounded-lg bg-hikam-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-hikam-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hikam-primary">
-                Keluar
-            </button>
-        </form>
+    <x-layouts.app title="Beranda PPDB">
+        <div class="min-h-dvh" x-data="dashboardPage(@js($dashboardData))">
+            @include('ppdb.partials.navbar')
+            <main>
+                @include('ppdb.partials.hero')
+                <div class="px-4 py-2 mx-auto max-w-5xl space-y-4">
+                    <template x-for="student in dashboardData" :key="student.id">
+                        @include('ppdb.partials.student-card')
+                    </template>
+                </div>
+            </main>
+        </div>
     </x-layouts.app>
-</x-layouts.app>
