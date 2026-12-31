@@ -8,6 +8,9 @@ export default function dashboardPage(dashboardData = []) {
         uploadingId: null,
         uploadErrors: {},
 
+        photoGuideOpen: false,
+        pendingUploadStudent: null,
+
         setUploadError(studentId, message = null) {
             this.uploadErrors = {
                 ...(this.uploadErrors || {}),
@@ -24,7 +27,7 @@ export default function dashboardPage(dashboardData = []) {
             }
 
             if (student) {
-                student.photo_url = null;
+                student.photo_path = null;
             }
         },
 
@@ -82,8 +85,8 @@ export default function dashboardPage(dashboardData = []) {
                     return;
                 }
 
-                if (data.photo_url) {
-                    student.photo_url = data.photo_url;
+                if (data.photo_path) {
+                    student.photo_path = data.photo_path;
                 }
 
                 this.setUploadError(student.id, null);
@@ -95,6 +98,25 @@ export default function dashboardPage(dashboardData = []) {
                     event.target.value = "";
                 }
             }
+        },
+
+        openPhotoGuideModal(student) {
+            if (!student) return;
+            this.pendingUploadStudent = student;
+            this.photoGuideOpen = true;
+        },
+
+        closePhotoGuideModal(clearStudent = true) {
+            this.photoGuideOpen = false;
+            if (clearStudent) {
+                this.pendingUploadStudent = null;
+            }
+        },
+
+        confirmPhotoGuideAndPick(inputEl) {
+            if (!this.pendingUploadStudent || !inputEl) return;
+            this.closePhotoGuideModal(false);
+            inputEl.click();
         },
     };
 }

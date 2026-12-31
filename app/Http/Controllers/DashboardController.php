@@ -50,7 +50,7 @@ class DashboardController extends Controller
             return [
                 'id' => $student->id,
                 'name' => $student->full_name,
-                'photo_url' => $student->photo_path ? $publicDisk->url($student->photo_path) . '?v=' . optional($student->updated_at)->timestamp : null,
+                'photo_path' => $student->photo_path ? $publicDisk->url($student->photo_path) . '?v=' . optional($student->updated_at)->timestamp : null,
                 'registration_number' => $registration?->registration_number ?? '-',
                 'school_level' => $registration?->school_level ?? '-',
                 'dorm_block' => $registration?->dorm_block,
@@ -58,6 +58,7 @@ class DashboardController extends Controller
                 'progress' => $progress,
                 'stage_text' => $stageText,
                 'photo_upload_url' => route('ppdb.students.photo.update', $student),
+                'gender' => $student->gender,
                 'registration_payments' => [
                     'school' => $schoolPaid,
                     'pondok' => $pondokPaid,

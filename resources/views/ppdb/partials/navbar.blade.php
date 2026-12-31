@@ -27,10 +27,7 @@
                    {{-- Logout: POST + CSRF agar sesi berakhir aman --}}
                    <form action="{{ route('ppdb.logout') }}" method="POST" class="shrink-0">
                        @csrf
-                       <button type="submit"
-                           class="cursor-pointer rounded-lg  bg-hikam-muted/10 hover:bg-hikam-primary/5  text-hikam-primary text-sm py-1.5 px-2.5  font-medium transition-colors focus-visible:outline-2 focus-visible:outline-hikam-primary ">
-                           Keluar
-                       </button>
+                       <x-ui.button type="submit" variant="secondary">Keluar</x-ui.button>
                    </form>
                </div>
            </div>

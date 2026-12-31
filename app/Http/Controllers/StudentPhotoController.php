@@ -52,7 +52,7 @@ class StudentPhotoController extends Controller
 
         return response()->json([
             'message' => 'Foto berhasil diperbarui.',
-            'photo_url' => $publicDisk->url($newPath) . '?v=' . now()->timestamp,
+            'photo_path' => $publicDisk->url($newPath) . '?v=' . now()->timestamp,
         ]);
     }
 

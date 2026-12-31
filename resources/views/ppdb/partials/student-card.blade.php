@@ -1,6 +1,5 @@
            {{-- Card santri (di-render per item oleh Alpine x-for) --}}
-           <div
-               class="rounded-lg border border-hikam-muted/10 bg-white px-3 py-3 shadow-sm shadow-hikam-primary/20 grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-[1fr_1.3fr]">
+           <x-ui.card class="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.3fr] md:gap-8">
 
                {{-- Col 1: identitas & aksi edit --}}
                <div>
@@ -9,7 +8,7 @@
                    <div class="flex gap-4">
 
                        {{-- Foto santri (masih placeholder) --}}
-                       <img :alt="student.name" :src="student.photo_url || fallbackUrl"
+                       <img :alt="student.name" :src="student.photo_path || fallbackUrl"
                            x-on:error="handlePhotoError($event, student)"
                            class="size-27 md:size-31 rounded-lg object-cover">
 
@@ -40,27 +39,27 @@
                    <div class="grid grid-cols-2 gap-2 mt-4">
                        {{-- Upload --}}
                        <div>
-                           <label :for="`photo-file-${student.id}`"
-                               class="rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hikam-primary border px-2.5 py-1.5 font-medium transition-colors w-full block text-center"
-                               :class="uploadingId === student.id ?
-                                   'border-gray-300 bg-gray-50 text-gray-400 opacity-60 cursor-not-allowed pointer-events-none' :
+                           <x-ui.button type="button" variant="secondary" class="w-full block text-center"
+                               @click="openPhotoGuideModal(student)"
+                               x-bind:disabled="uploadingId === student.id || !student.is_fully_paid"
+                               x-bind:class="uploadingId === student.id ?
+                                   'border-gray-300 bg-gray-50 text-gray-400 opacity-60 cursor-not-allowed' :
                                    (!student.is_fully_paid ?
-                                       'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed pointer-events-none' :
+                                       'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed' :
                                        'border-hikam-primary/30 bg-white text-hikam-primary hover:bg-hikam-primary/5 cursor-pointer'
                                    )"
-                               x-text="uploadingId === student.id ? 'Mengunggah...' : (student.has_photo ? 'Ganti Foto' : 'Upload Foto')">
-                           </label>
+                               x-text="uploadingId === student.id ? 'Mengunggah...' : (student.photo_path ? 'Ganti Foto' : 'Unggah Foto')">
+                           </x-ui.button>
 
-                           <input :id="`photo-file-${student.id}`" class="sr-only" type="file"
-                               accept="image/jpeg,image/png,image/webp" :disabled="uploadingId === student.id"
-                               @change="uploadPhoto($event, student)" />
+                           <input type="file" class="hidden" x-ref="photoInput"
+                               accept="image/jpeg,image/png,image/webp"
+                               @change="uploadPhoto($event, pendingUploadStudent)">
                        </div>
 
                        {{-- Edit --}}
-                       <a href="#"
-                           class="rounded-lg  text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hikam-primary border border-hikam-primary/30 bg-white px-2.5 py-1.5 font-medium text-hikam-primary transition-colors hover:bg-hikam-primary/5 w-full block text-center ">
+                       <x-ui.button variant="secondary" href="#">
                            Edit Data
-                       </a>
+                       </x-ui.button>
                    </div>
 
                    <p x-show="uploadErrors[student.id]" x-text="uploadErrors[student.id]"
@@ -90,7 +89,7 @@
                    </div>
 
                    {{-- Rincian biaya --}}
-                   <div class="p-3 rounded-lg  text-sm border-dashed  border border-hikam-muted/30 font-medium ">
+                   <x-ui.card variant="dashed" class="text-sm font-medium">
 
                        {{-- Biaya sekolah (selalu tampil) --}}
                        <div class="flex justify-between items-center"
@@ -160,6 +159,7 @@
                                </template>
                            </div>
                        </template>
-                   </div>
+                   </x-ui.card>
+
                </div>
-           </div>
+           </x-ui.card>

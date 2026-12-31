@@ -7,6 +7,7 @@
                     <template x-for="student in dashboardData" :key="student.id">
                         @include('ppdb.partials.student-card')
                     </template>
+                    @include('ppdb.partials.modal')
                 </div>
             </main>
         </div>
